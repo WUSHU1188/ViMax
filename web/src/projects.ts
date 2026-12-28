@@ -9,6 +9,7 @@ export function projectForMode(sessions: Project[], mode: CreationMode, preferre
 }
 
 export function initialProject(sessions: Project[], activeId: string): {mode: CreationMode; id: string} {
+  if (!sessions.length) return {mode: 'chat', id: ''};
   let preferred = '';
   try {
     const mode = sessionStorage.getItem('vimax.activeMode');
@@ -18,6 +19,6 @@ export function initialProject(sessions: Project[], activeId: string): {mode: Cr
     preferred = sessionStorage.getItem('vimax.project') ?? '';
   } catch { /* Storage may be disabled. */ }
   const current = sessions.find(s => s.sessionId === preferred) ?? sessions.find(s => s.sessionId === activeId);
-  const mode = current?.creationMode ?? 'adaptive';
+  const mode = current?.creationMode ?? 'chat';
   return {mode, id: projectForMode(sessions, mode, current?.sessionId)};
 }

@@ -17,8 +17,8 @@ ViMax 一键使用说明
 4. 保存后在聊天框输入一个很短的创意，先生成 5 秒左右的测试片段。
 
 三、Windows 使用提示
-Windows 优先使用 Workflow Mode。Adaptive Mode 和 Code to Video 依赖 Linux 沙箱，
-在 Windows 上可能无法执行本地渲染；需要完整模式时请使用 Docker 或 Linux 服务器。
+本 Windows 定制版默认使用 Workflow Mode。Adaptive Mode 和 Code to Video 依赖 Linux 沙箱，
+在 Windows 上可能无法创建项目；需要完整模式时请使用 Docker 或 Linux 服务器。
 
 四、费用提醒
 ViMax 本身不包含免费视频额度。聊天、生成候选关键帧和生成视频都会调用你配置的模型服务，

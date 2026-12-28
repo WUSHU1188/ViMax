@@ -54,9 +54,9 @@ export default function App() {
   const [{artifacts, ratioLocked}, setArtifacts] = useState(EMPTY_ARTIFACTS);
   const [shotAction, setShotAction] = useState<{shot: string; action: string} | null>(null);
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>('workspace');
-  const [mode, setMode] = useState<CreationMode>('adaptive');
+  const [mode, setMode] = useState<CreationMode>('chat');
   const adaptive = mode === 'adaptive';
-  const modeRef = useRef<CreationMode>('adaptive');
+  const modeRef = useRef<CreationMode>('chat');
   const lastProjects = useRef<Partial<Record<CreationMode, string>>>({});
   const initialized = useRef(false);
   const experimental = mode === 'experimental';

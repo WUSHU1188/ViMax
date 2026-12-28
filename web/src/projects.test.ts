@@ -27,5 +27,10 @@ it('restores a mode after refresh even when its last project has been deleted', 
 it('resolves the previous project by its original mode, not a browser override', () => {
   vi.stubGlobal('sessionStorage', {getItem: (key: string) => key === 'vimax.project' ? 'c' : null});
   expect(initialProject(sessions, 'a')).toEqual({mode: 'chat', id: 'c'});
-  expect(initialProject([], '')).toEqual({mode: 'adaptive', id: ''});
+  expect(initialProject([], '')).toEqual({mode: 'chat', id: ''});
+});
+
+it('starts empty Windows workspaces in Workflow Mode', () => {
+  vi.stubGlobal('sessionStorage', {getItem: (key: string) => key === 'vimax.activeMode' ? 'adaptive' : null});
+  expect(initialProject([], '')).toEqual({mode: 'chat', id: ''});
 });
