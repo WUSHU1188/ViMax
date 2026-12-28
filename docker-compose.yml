@@ -1,0 +1,17 @@
+services:
+  vimax:
+    build: .
+    container_name: vimax
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${VIMAX_HOST_PORT:-4174}:4173"
+    volumes:
+      - ./data:/data
+    environment:
+      VIMAX_WORKSPACE_ROOT: /data
+      VIMAX_WEB_HOST: 0.0.0.0
+      VIMAX_WEB_PORT: 4173
+      VIMAX_AGENT_ENTRY: /opt/vimax/main_agent.py
+      VIMAX_PYTHON_CMD: /usr/local/bin/python
+      VIMAX_ADAPTIVE_RENDER_CONCURRENCY: ${VIMAX_ADAPTIVE_RENDER_CONCURRENCY:-1}
+      VIMAX_EXPERIMENTAL_MAX_IMAGES: ${VIMAX_EXPERIMENTAL_MAX_IMAGES:-2}

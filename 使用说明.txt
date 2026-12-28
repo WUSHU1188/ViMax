@@ -1,0 +1,29 @@
+ViMax 一键使用说明
+==================
+
+一、第一次使用
+1. 先安装 Python 3.12 或更高版本：https://www.python.org/downloads/
+2. 安装 Node.js 22.19 或更高版本：https://nodejs.org/
+3. 双击本文件夹里的“启动ViMax.cmd”。
+4. 第一次启动会自动安装依赖，需要等待几分钟；完成后浏览器会打开 http://127.0.0.1:4173 。
+
+二、填写模型密钥
+1. 打开网页左侧的 Settings。
+2. 填写 LLM、Image、Video 的 Base URL、Model 和 API Key。
+3. 推荐先使用 OpenRouter 的一个账号测试：
+   - LLM:   https://openrouter.ai/api/v1 ，模型可用 openrouter.ai 页面支持的聊天模型
+   - Image: https://openrouter.ai/api/v1 ，例如 google/gemini-nano-banana-3
+   - Video: https://openrouter.ai/api/v1 ，例如 alibaba/happywan 或 minimax/hailuo-3-max
+4. 保存后在聊天框输入一个很短的创意，先生成 5 秒左右的测试片段。
+
+三、Windows 使用提示
+Windows 优先使用 Workflow Mode。Adaptive Mode 和 Code to Video 依赖 Linux 沙箱，
+在 Windows 上可能无法执行本地渲染；需要完整模式时请使用 Docker 或 Linux 服务器。
+
+四、费用提醒
+ViMax 本身不包含免费视频额度。聊天、生成候选关键帧和生成视频都会调用你配置的模型服务，
+请先在模型平台设置消费上限。
+
+五、安全提醒
+不要把自己的 API Key 发给别人。这个分享包不包含密钥、个人设置和生成项目。
+不要把 127.0.0.1 的本机服务直接暴露到公网。
