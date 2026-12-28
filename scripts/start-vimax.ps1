@@ -146,6 +146,8 @@ try {
     $env:VIMAX_PYTHON_CMD = $venvPython
     $env:VIMAX_WEB_HOST = $ListenHost
     $env:VIMAX_WEB_PORT = [string]$Port
+    $env:PYTHONUTF8 = '1'
+    $env:PYTHONIOENCODING = 'utf-8'
 
     Write-Step "Starting ViMax at $Url ..."
     $serverScript = Join-Path $Root 'web\server.mjs'

@@ -21,6 +21,11 @@ import {
   storeWorkspaceUpload,
 } from './server-lib.mjs';
 
+// Windows piped stdio defaults to the active code page (for example GBK).
+// ViMax exchanges JSONL with Python over UTF-8 pipes, so pin it for every child.
+process.env.PYTHONUTF8 ||= '1';
+process.env.PYTHONIOENCODING ||= 'utf-8';
+
 const webRoot = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(process.env.VIMAX_WORKSPACE_ROOT || path.resolve(webRoot, '..'));
 const skillPreference = path.join(repoRoot, '.vimax', 'web-skills.json');
